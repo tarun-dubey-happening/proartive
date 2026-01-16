@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProArtive Art Studio</title>
+    <!-- Google Fonts: Roboto for Body, Playfair Display for Headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config for ProArtive MD3 Theme -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Roboto', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            },
+            colors: {
+              // MD3 Baseline Color Scheme (Teal/Gold/Sage)
+              primary: {
+                DEFAULT: '#006972', // Primary
+                on: '#FFFFFF',
+                container: '#6FF6FE',
+                onContainer: '#002022',
+              },
+              secondary: {
+                DEFAULT: '#4A6365', // Secondary
+                on: '#FFFFFF',
+                container: '#CCE8EA',
+                onContainer: '#051F21',
+              },
+              tertiary: {
+                DEFAULT: '#4F5F7E', // Tertiary
+                on: '#FFFFFF',
+                container: '#D7E3FF',
+                onContainer: '#081B37',
+              },
+              error: {
+                DEFAULT: '#BA1A1A',
+                on: '#FFFFFF',
+                container: '#FFDAD6',
+                onContainer: '#410002',
+              },
+              surface: {
+                DEFAULT: '#F8FAFA', // Surface (Page bg)
+                on: '#161D1D',      // On Surface (Text)
+                variant: '#DBE4E5', // Surface Variant (Input bg, divider)
+                onVariant: '#3F4849', // On Surface Variant (Icons, Label)
+              },
+              outline: {
+                DEFAULT: '#6F7979',
+                variant: '#BFC8C9'
+              },
+              inverse: {
+                surface: '#2E3132',
+                onSurface: '#EFF1F1',
+                primary: '#4CD9E2',
+              }
+            },
+            borderRadius: {
+              'md3-sm': '8px',
+              'md3-md': '12px',
+              'md3-lg': '16px',
+              'md3-xl': '28px', // Standard card radius
+            },
+            boxShadow: {
+              'elevation-1': '0px 1px 2px rgba(0,0,0,0.3), 0px 1px 3px 1px rgba(0,0,0,0.15)',
+              'elevation-2': '0px 1px 2px rgba(0,0,0,0.3), 0px 2px 6px 2px rgba(0,0,0,0.15)',
+              'elevation-3': '0px 1px 3px rgba(0,0,0,0.3), 0px 4px 8px 3px rgba(0,0,0,0.15)',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #F8FAFA; /* Surface */
+        color: #161D1D; /* On Surface */
+        scroll-behavior: smooth;
+      }
+      /* MD3 Typography Styles */
+      .display-large { font-family: 'Playfair Display', serif; font-size: 57px; line-height: 64px; font-weight: 400; }
+      .display-medium { font-family: 'Playfair Display', serif; font-size: 45px; line-height: 52px; font-weight: 400; }
+      .display-small { font-family: 'Playfair Display', serif; font-size: 36px; line-height: 44px; font-weight: 400; }
+      
+      .headline-large { font-family: 'Roboto', sans-serif; font-size: 32px; line-height: 40px; font-weight: 400; }
+      .headline-medium { font-family: 'Roboto', sans-serif; font-size: 28px; line-height: 36px; font-weight: 400; }
+      .headline-small { font-family: 'Roboto', sans-serif; font-size: 24px; line-height: 32px; font-weight: 400; }
+      
+      .title-large { font-family: 'Roboto', sans-serif; font-size: 22px; line-height: 28px; font-weight: 500; }
+      .title-medium { font-family: 'Roboto', sans-serif; font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: 0.15px; }
+      .title-small { font-family: 'Roboto', sans-serif; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.1px; }
+      
+      .body-large { font-family: 'Roboto', sans-serif; font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: 0.5px; }
+      .body-medium { font-family: 'Roboto', sans-serif; font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0.25px; }
+      .body-small { font-family: 'Roboto', sans-serif; font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: 0.4px; }
+      
+      .label-large { font-family: 'Roboto', sans-serif; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.1px; }
+      
+      /* Utilities */
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      
+      /* State Layers */
+      .state-layer { position: absolute; inset: 0; background: currentColor; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+      .hover-state:hover .state-layer { opacity: 0.08; }
+      .focus-state:focus .state-layer { opacity: 0.12; }
+      .active-state:active .state-layer { opacity: 0.12; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "framer-motion": "https://esm.sh/framer-motion@^12.24.12",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
